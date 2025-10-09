@@ -25,6 +25,16 @@ async function saveChat(
         chatType === "channel"
       ) {
         existing.factsEnabled = true;
+
+        // ✅ Auto-enable canSend
+        existing.canSend = true;
+
+        // ⏱ Set nextQuizTime if missing or in the past
+        if (!existing.nextQuizTime || existing.nextQuizTime < new Date()) {
+          existing.nextQuizTime = new Date(
+            Date.now() + (existing.quizFrequencyMinutes || 60) * 60 * 1000
+          );
+        }
       }
 
       await existing.save();
@@ -41,6 +51,12 @@ async function saveChat(
         chatTitle,
         lastFactMessageId,
         factsEnabled: isGroupOrChannel,
+        // ✅ Auto-enable canSend
+        canSend: isGroupOrChannel,
+        // ⏱ Initialize nextQuizTime if group/channel
+        nextQuizTime: isGroupOrChannel
+          ? new Date(Date.now() + 60 * 60 * 1000)
+          : null,
       });
 
       await chat.save();

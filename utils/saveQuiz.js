@@ -35,13 +35,21 @@ async function saveQuiz(
       existing.quizIndex = existing.quizIndex ?? 0;
       existing.quizFrequencyMinutes = existing.quizFrequencyMinutes ?? 60;
 
-      // Force enable quizzes for groups/channels
+      // Force enable quizzes and canSend for groups/channels
       if (
         chatType === "group" ||
         chatType === "supergroup" ||
         chatType === "channel"
       ) {
         existing.quizEnabled = true;
+        existing.canSend = true;
+
+        // Set nextQuizTime if missing or in the past
+        if (!existing.nextQuizTime || existing.nextQuizTime < new Date()) {
+          existing.nextQuizTime = new Date(
+            Date.now() + (existing.quizFrequencyMinutes || 60) * 60 * 1000
+          );
+        }
       }
 
       await existing.save();
@@ -64,6 +72,7 @@ async function saveQuiz(
         chatTitle,
         lastQuizMessageId,
         quizEnabled: isGroupOrChannel,
+        canSend: isGroupOrChannel, // ✅ Auto-enable canSend
         quizIndex: extra.quizIndex ?? 0,
         nextQuizTime: initialNextQuizTime,
         quizFrequencyMinutes: extra.frequency ?? 60,

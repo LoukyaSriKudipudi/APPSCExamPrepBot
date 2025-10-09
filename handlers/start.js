@@ -36,10 +36,14 @@ module.exports = () => {
         );
 
         return ctx.reply(
-          `👋 Welcome back, *${first_name}!*\n\n` +
-            `Glad to see you again. Use */help* anytime to check available commands.\n\n` +
-            `📌 I will start sending Facts and Quizzes once you use */startfacts* in a group!\n\n` +
-            `💡 Want a similar or custom bot? Contact */developer* or *@LoukyaSri*.`,
+          `👋 Welcome back, *${first_name}!*  
+
+I’m here to help you prepare for *Andhra Pradesh Competitive Exams*.  
+🕒 I post *exam prep quizzes every hour, 24/7* to keep you sharp.  
+
+Use */help* to see all commands and */startfacts* in your group to start receiving quizzes and facts.  
+
+💡 Want a similar or custom bot? Contact */developer* or *@LoukyaSri*.`,
           {
             parse_mode: "Markdown",
             ...Markup.inlineKeyboard([
@@ -64,14 +68,10 @@ module.exports = () => {
       });
 
       await ctx.reply(
-        `👋 Hello *${first_name}*!\n\n` +
-          `I am *@${ctx.botInfo.username}*, your exam preparation assistant.\n\n` +
-          `📌 *What I Can Do:*\n` +
-          `📝 Share interesting *facts* in your group\n` +
-          `❓ Run *quizzes* for exam prep\n` +
-          `🛠️ Use */help* to see all available commands.\n` +
-          `📢 Use */startfacts* in a group to begin receiving facts and quizzes.\n\n` +
-          `💡 Want a similar or custom bot? Contact */developer* or *@LoukyaSri*.`,
+        `🌸 I’m *APPSC Quiz Bot*  \n\n` +
+          `✅ I share *facts and quizzes* every hour, 24/7 — for *Andhra Pradesh Competitive Exams* in telugu.  \n\n` +
+          `📚 For quizzes in English, use *@LoukyaSriBot*  \n\n` +
+          `👉 Use */help* command to explore my features ✨`,
         {
           parse_mode: "Markdown",
           ...Markup.inlineKeyboard([
