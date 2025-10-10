@@ -41,7 +41,7 @@ module.exports = () => {
 I’m here to help you prepare for *Andhra Pradesh Competitive Exams*.  
 🕒 I post *exam prep quizzes every hour, 24/7* to keep you sharp.  
 
-Use */help* to see all commands and */startfacts* in your group to start receiving quizzes and facts.  
+Use */help* to see all commands and */startquiz* in your group to start receiving quizzes and facts.  
 
 💡 Want a similar or custom bot? Contact */developer* or *@LoukyaSri*.`,
           {

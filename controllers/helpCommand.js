@@ -8,10 +8,10 @@ bot.command("help", async (ctx) => {
   const helpMessage = `
 🤖 *Available Commands*:
 
-/startfacts  
+/startquiz  
 _Enable fact and quizzes broadcasts in this chat_
 
-/stopfacts  
+/stopquiz  
 _Disable fact and quizzes broadcasts in this chat_
 
 /settopic

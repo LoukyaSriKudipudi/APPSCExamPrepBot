@@ -18,7 +18,7 @@ async function saveChat(
         existing.lastFactMessageId = lastFactMessageId;
       }
 
-      // 🔑 Force enable facts again if bot is re-added to a group/channel
+      // Force enable
       if (
         chatType === "group" ||
         chatType === "supergroup" ||
@@ -26,36 +26,33 @@ async function saveChat(
       ) {
         existing.factsEnabled = true;
 
-        // ✅ Auto-enable canSend
+        // Auto-enable
         existing.canSend = true;
 
-        // ⏱ Set nextQuizTime if missing or in the past
+        // Fix next time
         if (!existing.nextQuizTime || existing.nextQuizTime < new Date()) {
-          existing.nextQuizTime = new Date(
-            Date.now() + (existing.quizFrequencyMinutes || 60) * 60 * 1000
-          );
+          existing.nextQuizTime = new Date(Date.now() + 5 * 60 * 1000);
         }
       }
 
       await existing.save();
     } else {
-      // Auto-enable facts only if group or channel
+      // Group check
       const isGroupOrChannel =
         chatType === "group" ||
         chatType === "supergroup" ||
         chatType === "channel";
 
+      // New chat
       const chat = new Chat({
         chatId,
         topicId,
         chatTitle,
         lastFactMessageId,
         factsEnabled: isGroupOrChannel,
-        // ✅ Auto-enable canSend
         canSend: isGroupOrChannel,
-        // ⏱ Initialize nextQuizTime if group/channel
         nextQuizTime: isGroupOrChannel
-          ? new Date(Date.now() + 60 * 60 * 1000)
+          ? new Date(Date.now() + 5 * 60 * 1000)
           : null,
       });
 
